@@ -1,0 +1,16 @@
+docs/plans/implementation-plan.md
+  h_ae5b095b1dd8a4 1-366
+docs/specs/shopping-list.md
+  h_ae5b095b1dd8a4 1-378
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.9",
+  "base_commit_sha": "de43572dba8681bde6b49411da487278a79b8acc",
+  "prompts": {},
+  "humans": {
+    "h_ae5b095b1dd8a4": {
+      "author": "tezuka.genki <tezuka.genki@gmail.com>"
+    }
+  }
+}
