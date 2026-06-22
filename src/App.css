@@ -30,11 +30,96 @@
 }
 
 .budget-summary {
+  margin-bottom: 24px;
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 24px;
   text-align: left;
   background: #ffffff;
+}
+
+.shopping-form-section {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  text-align: left;
+  background: #ffffff;
+}
+
+.shopping-form {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.form-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field:first-child,
+.form-field:nth-child(3) {
+  grid-column: span 2;
+}
+
+.form-field label {
+  color: var(--text-h);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: var(--text-h);
+  background: var(--field-bg);
+  font: inherit;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: #3b766a;
+  outline: 2px solid rgba(59, 118, 106, 0.22);
+}
+
+.field-error {
+  color: #9f1d1d;
+  font-size: 13px;
+}
+
+.form-actions {
+  display: flex;
+  align-self: end;
+}
+
+.form-actions button {
+  width: 100%;
+  min-height: 42px;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  color: #ffffff;
+  background: #286156;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.form-actions button:focus-visible {
+  outline: 2px solid rgba(40, 97, 86, 0.35);
+  outline-offset: 2px;
+}
+
+.form-actions button:hover {
+  background: #1f4d44;
 }
 
 .summary-grid {
@@ -83,16 +168,30 @@
   .summary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .shopping-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-field:first-child,
+  .form-field:nth-child(3) {
+    grid-column: span 1;
+  }
 }
 
 @media (max-width: 520px) {
   .summary-grid {
     grid-template-columns: 1fr;
   }
+
+  .shopping-form {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
-  .budget-summary {
+  .budget-summary,
+  .shopping-form-section {
     background: #151f1c;
   }
 
@@ -104,5 +203,9 @@
     border-color: #7f2d2d;
     color: #fecaca;
     background: #3b1717;
+  }
+
+  .field-error {
+    color: #fecaca;
   }
 }

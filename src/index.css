@@ -3,6 +3,7 @@
   --text-h: #17211f;
   --bg: #f3f7f5;
   --border: #d7e2dd;
+  --field-bg: #ffffff;
   --code-bg: #f4f3ec;
   --accent: #aa3bff;
   --accent-bg: rgba(170, 59, 255, 0.1);
@@ -35,6 +36,7 @@
     --text-h: #f1f6f4;
     --bg: #111816;
     --border: #2c3835;
+    --field-bg: #111816;
     --code-bg: #1f2028;
     --accent: #c084fc;
     --accent-bg: rgba(192, 132, 252, 0.15);
