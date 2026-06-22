@@ -1,5 +1,6 @@
 import { BudgetSummary } from "./features/shopping/components/BudgetSummary";
 import { ShoppingItemForm } from "./features/shopping/components/ShoppingItemForm";
+import { ShoppingItemList } from "./features/shopping/components/ShoppingItemList";
 import { useShoppingListState } from "./features/shopping/hooks/useShoppingListState";
 import "./App.css";
 
@@ -7,6 +8,7 @@ function App() {
   const {
     state: { budget, items },
     addItem,
+    toggleItemStatus,
   } = useShoppingListState();
 
   return (
@@ -20,6 +22,8 @@ function App() {
       <BudgetSummary items={items} budget={budget} />
 
       <ShoppingItemForm onSubmit={addItem} />
+
+      <ShoppingItemList items={items} onToggleStatus={toggleItemStatus} />
     </main>
   );
 }
