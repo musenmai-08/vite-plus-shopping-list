@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
 import {
+  calculatePlannedAmount,
+  calculatePurchasedAmount,
+  calculateTotalAmount,
+} from "../../../domain/calculations";
+import {
   addShoppingItemToState,
   clearBudgetInState,
   createInitialShoppingListState,
@@ -100,6 +105,19 @@ describe("shopping list state", () => {
     });
   });
 
+  it("updates total amount after deleting an item", () => {
+    const state = createInitialShoppingListState({
+      items: [
+        createItem({ id: "item-1", unitPrice: 100, quantity: 2 }),
+        createItem({ id: "item-2", unitPrice: 300, quantity: 1 }),
+      ],
+      budget: null,
+    });
+    const nextState = deleteShoppingItemFromState(state, "item-1");
+
+    expect(calculateTotalAmount(nextState.items)).toBe(300);
+  });
+
   it("toggles item status and updates updatedAt", () => {
     const item = createItem({ id: "item-1", status: "unpurchased" });
     const state = createInitialShoppingListState({ items: [item], budget: null });
@@ -109,6 +127,15 @@ describe("shopping list state", () => {
       status: "purchased",
       updatedAt: "2026-06-22T00:00:00.000Z",
     });
+  });
+
+  it("moves amount between planned and purchased totals after toggling status", () => {
+    const item = createItem({ id: "item-1", unitPrice: 100, quantity: 2, status: "unpurchased" });
+    const state = createInitialShoppingListState({ items: [item], budget: null });
+    const nextState = toggleShoppingItemStatusInState(state, "item-1", dependencies);
+
+    expect(calculatePlannedAmount(nextState.items)).toBe(0);
+    expect(calculatePurchasedAmount(nextState.items)).toBe(200);
   });
 
   it("sets and clears budget", () => {
