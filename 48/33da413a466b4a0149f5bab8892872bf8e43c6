@@ -1,0 +1,29 @@
+src/App.css
+  s_bd6dc7dec6f3d2::t_a810558a50b68e 42,56,61-71,318-321,356
+src/App.tsx
+  s_bd6dc7dec6f3d2::t_a810558a50b68e 2,20,22,52
+src/features/shopping/components/BudgetForm.tsx
+  s_bd6dc7dec6f3d2::t_a810558a50b68e 1-76
+src/features/shopping/components/budgetFormModel.ts
+  s_bd6dc7dec6f3d2::t_a810558a50b68e 1-34
+src/features/shopping/components/budgetFormModel.test.ts
+  s_bd6dc7dec6f3d2::t_a810558a50b68e 1-32
+docs/plans/implementation-plan.md
+  s_bd6dc7dec6f3d2::t_a810558a50b68e 294-298
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.9",
+  "base_commit_sha": "4833da413a466b4a0149f5bab8892872bf8e43c6",
+  "prompts": {},
+  "sessions": {
+    "s_bd6dc7dec6f3d2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019eee57-700b-7f03-b3e7-736f91404c69",
+        "model": "gpt-5.5"
+      },
+      "human_author": "tezuka.genki <tezuka.genki@gmail.com>"
+    }
+  }
+}
