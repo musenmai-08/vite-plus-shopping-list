@@ -4,9 +4,16 @@ import { createShoppingItemListRows } from "./shoppingItemListViewModel";
 export type ShoppingItemListProperties = {
   items: ShoppingItem[];
   onToggleStatus: (itemId: string) => void;
+  onEdit: (itemId: string) => void;
+  onDelete: (itemId: string) => void;
 };
 
-export const ShoppingItemList = ({ items, onToggleStatus }: ShoppingItemListProperties) => {
+export const ShoppingItemList = ({
+  items,
+  onDelete,
+  onEdit,
+  onToggleStatus,
+}: ShoppingItemListProperties) => {
   const rows = createShoppingItemListRows(items);
 
   return (
@@ -57,10 +64,10 @@ export const ShoppingItemList = ({ items, onToggleStatus }: ShoppingItemListProp
                 <button type="button" onClick={() => onToggleStatus(row.id)}>
                   {row.isPurchased ? "未購入に戻す" : "購入済みにする"}
                 </button>
-                <button type="button" disabled>
+                <button type="button" onClick={() => onEdit(row.id)}>
                   編集
                 </button>
-                <button type="button" disabled>
+                <button type="button" onClick={() => onDelete(row.id)}>
                   削除
                 </button>
               </div>

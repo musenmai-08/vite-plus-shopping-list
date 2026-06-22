@@ -1,5 +1,6 @@
-import { type FormEvent, useId, useState } from "react";
+import { type FormEvent, useEffect, useId, useState } from "react";
 import { categories, purchaseStatuses } from "../../../domain/shoppingItem";
+import type { ShoppingItem } from "../../../domain/shoppingItem";
 import {
   validateShoppingItemInput,
   type ShoppingItemValidationErrors,
@@ -7,12 +8,15 @@ import {
 import type { ShoppingItemFormValues } from "../types";
 import {
   initialShoppingItemFormState,
+  toShoppingItemFormState,
   toShoppingItemFormValues,
   type ShoppingItemFormState,
 } from "./shoppingItemFormModel";
 
 export type ShoppingItemFormProperties = {
   onSubmit: (values: ShoppingItemFormValues) => void;
+  editingItem: ShoppingItem | null;
+  onCancelEdit: () => void;
 };
 
 const purchaseStatusLabels: Record<ShoppingItemFormValues["status"], string> = {
@@ -20,10 +24,22 @@ const purchaseStatusLabels: Record<ShoppingItemFormValues["status"], string> = {
   purchased: "購入済み",
 };
 
-export const ShoppingItemForm = ({ onSubmit }: ShoppingItemFormProperties) => {
+export const ShoppingItemForm = ({
+  editingItem,
+  onCancelEdit,
+  onSubmit,
+}: ShoppingItemFormProperties) => {
   const formId = useId();
   const [formState, setFormState] = useState<ShoppingItemFormState>(initialShoppingItemFormState);
   const [errors, setErrors] = useState<ShoppingItemValidationErrors>({});
+  const isEditing = editingItem !== null;
+
+  useEffect(() => {
+    setFormState(
+      editingItem === null ? initialShoppingItemFormState : toShoppingItemFormState(editingItem),
+    );
+    setErrors({});
+  }, [editingItem]);
 
   const updateFormState = (nextState: Partial<ShoppingItemFormState>) => {
     setFormState((currentState) => ({
@@ -48,11 +64,17 @@ export const ShoppingItemForm = ({ onSubmit }: ShoppingItemFormProperties) => {
     setErrors({});
   };
 
+  const handleCancelEdit = () => {
+    onCancelEdit();
+    setFormState(initialShoppingItemFormState);
+    setErrors({});
+  };
+
   return (
     <section className="shopping-form-section" aria-labelledby={`${formId}-title`}>
       <div className="section-heading">
-        <p className="section-label">Add item</p>
-        <h2 id={`${formId}-title`}>買い物項目を追加</h2>
+        <p className="section-label">{isEditing ? "Edit item" : "Add item"}</p>
+        <h2 id={`${formId}-title`}>{isEditing ? "買い物項目を編集" : "買い物項目を追加"}</h2>
       </div>
 
       <form className="shopping-form" onSubmit={handleSubmit} noValidate>
@@ -176,7 +198,12 @@ export const ShoppingItemForm = ({ onSubmit }: ShoppingItemFormProperties) => {
         </div>
 
         <div className="form-actions">
-          <button type="submit">追加する</button>
+          <button type="submit">{isEditing ? "保存する" : "追加する"}</button>
+          {isEditing ? (
+            <button className="button-secondary" type="button" onClick={handleCancelEdit}>
+              キャンセル
+            </button>
+          ) : null}
         </div>
       </form>
     </section>

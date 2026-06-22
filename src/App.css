@@ -102,6 +102,8 @@
 
 .form-actions {
   display: flex;
+  flex-direction: column;
+  gap: 8px;
   align-self: end;
 }
 
@@ -125,6 +127,16 @@
 
 .form-actions button:hover {
   background: #1f4d44;
+}
+
+.form-actions .button-secondary {
+  border: 1px solid var(--border);
+  color: var(--text-h);
+  background: var(--field-bg);
+}
+
+.form-actions .button-secondary:hover {
+  background: #edf5f2;
 }
 
 .empty-state {
@@ -217,12 +229,6 @@
   background: var(--field-bg);
   font: inherit;
   cursor: pointer;
-}
-
-.item-actions button:disabled {
-  color: var(--text);
-  cursor: not-allowed;
-  opacity: 0.55;
 }
 
 .item-actions button:focus-visible {

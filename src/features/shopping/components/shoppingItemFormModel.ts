@@ -1,4 +1,5 @@
 import type { ShoppingItemFormValues } from "../types";
+import type { ShoppingItem } from "../../../domain/shoppingItem";
 
 export type ShoppingItemFormState = {
   name: string;
@@ -27,4 +28,13 @@ export const toShoppingItemFormValues = (
   unitPrice: Number(formState.unitPrice),
   quantity: Number(formState.quantity),
   status: formState.status,
+});
+
+export const toShoppingItemFormState = (item: ShoppingItem): ShoppingItemFormState => ({
+  name: item.name,
+  category: item.category,
+  storeName: item.storeName,
+  unitPrice: String(item.unitPrice),
+  quantity: String(item.quantity),
+  status: item.status,
 });
