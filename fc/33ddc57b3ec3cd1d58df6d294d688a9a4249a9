@@ -1,0 +1,19 @@
+docs/plans/implementation-plan.md
+  s_bd6dc7dec6f3d2::t_91e0d5b0e5052c 354-362
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.9",
+  "base_commit_sha": "fc33ddc57b3ec3cd1d58df6d294d688a9a4249a9",
+  "prompts": {},
+  "sessions": {
+    "s_bd6dc7dec6f3d2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019eee57-700b-7f03-b3e7-736f91404c69",
+        "model": "gpt-5.5"
+      },
+      "human_author": "tezuka.genki <tezuka.genki@gmail.com>"
+    }
+  }
+}
