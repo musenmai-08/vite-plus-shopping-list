@@ -1,0 +1,35 @@
+src/domain/validation.ts
+  s_bd6dc7dec6f3d2::t_188712dc26ad71 79
+  s_bd6dc7dec6f3d2::t_b8756ae8208720 1-43,47-49,52-58,60-74,76-78,80-89,91-93,95-98
+  s_bd6dc7dec6f3d2::t_58fadcc5117151 44-46
+  s_bd6dc7dec6f3d2::t_279a1134d208dd 50-51,59,75,90,94
+src/domain/validation.test.ts
+  s_bd6dc7dec6f3d2::t_b8756ae8208720 1-68
+src/domain/calculations.ts
+  s_bd6dc7dec6f3d2::t_58fadcc5117151 19-22
+  s_bd6dc7dec6f3d2::t_b8756ae8208720 1-18,23-25
+docs/plans/implementation-plan.md
+  s_bd6dc7dec6f3d2::t_103bb811931927 73-80,92-97
+src/domain/filters.test.ts
+  s_bd6dc7dec6f3d2::t_b8756ae8208720 1-49
+src/domain/calculations.test.ts
+  s_bd6dc7dec6f3d2::t_b8756ae8208720 1-57
+src/domain/filters.ts
+  s_bd6dc7dec6f3d2::t_b8756ae8208720 1-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.9",
+  "base_commit_sha": "b74239ad00ada2f222bba9ed31b7d5dda816754b",
+  "prompts": {},
+  "sessions": {
+    "s_bd6dc7dec6f3d2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019eee57-700b-7f03-b3e7-736f91404c69",
+        "model": "gpt-5.5"
+      },
+      "human_author": "tezuka.genki <tezuka.genki@gmail.com>"
+    }
+  }
+}
