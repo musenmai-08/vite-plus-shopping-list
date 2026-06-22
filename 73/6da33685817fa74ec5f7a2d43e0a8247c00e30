@@ -1,0 +1,21 @@
+docs/plans/implementation-plan.md
+  s_bd6dc7dec6f3d2::t_66c2e1e19bf6e2 327-332
+src/features/shopping/hooks/useShoppingListState.test.ts
+  s_bd6dc7dec6f3d2::t_66c2e1e19bf6e2 3-6,108-120,132-139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.9",
+  "base_commit_sha": "736da33685817fa74ec5f7a2d43e0a8247c00e30",
+  "prompts": {},
+  "sessions": {
+    "s_bd6dc7dec6f3d2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019eee57-700b-7f03-b3e7-736f91404c69",
+        "model": "gpt-5.5"
+      },
+      "human_author": "tezuka.genki <tezuka.genki@gmail.com>"
+    }
+  }
+}
