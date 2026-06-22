@@ -1,4 +1,5 @@
 import { filterShoppingItems } from "./domain/filters";
+import { BudgetForm } from "./features/shopping/components/BudgetForm";
 import { BudgetSummary } from "./features/shopping/components/BudgetSummary";
 import { FilterControls } from "./features/shopping/components/FilterControls";
 import { ShoppingItemForm } from "./features/shopping/components/ShoppingItemForm";
@@ -16,7 +17,9 @@ function App() {
     editItem,
     startEditing,
     setFilterCondition,
+    setBudget,
     toggleItemStatus,
+    clearBudget,
   } = useShoppingListState();
   const editingItem = items.find((item) => item.id === editingItemId) ?? null;
   const filteredItems = filterShoppingItems(items, filterCondition);
@@ -45,6 +48,8 @@ function App() {
       </header>
 
       <BudgetSummary items={items} budget={budget} />
+
+      <BudgetForm budget={budget} onClearBudget={clearBudget} onSetBudget={setBudget} />
 
       <FilterControls condition={filterCondition} items={items} onChange={setFilterCondition} />
 
