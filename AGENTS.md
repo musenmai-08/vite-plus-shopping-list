@@ -1,16 +1,204 @@
-<!--VITE PLUS START-->
+# AGENTS.md
 
-# Using Vite+, the Unified Toolchain for the Web
+## プロジェクト概要
 
-This project is using Vite+, a unified toolchain built on top of Vite, Rolldown, Vitest, tsdown, Oxlint, Oxfmt, and Vite Task. Vite+ wraps runtime management, package management, and frontend tooling in a single global CLI called `vp`. Vite+ is distinct from Vite, and it invokes Vite through `vp dev` and `vp build`. Run `vp help` to print a list of commands and `vp <command> --help` for information about a specific command.
+このリポジトリは、Vite+ を学習するための「買い物リスト・予算管理アプリ」です。
 
-Docs are local at `node_modules/vite-plus/docs` or online at https://viteplus.dev/guide/.
+主な機能:
 
-## Review Checklist
+- 買い物項目の追加・編集・削除
+- 購入済み状態の切り替え
+- 予算設定と金額集計
+- カテゴリ・購入先・購入状態による絞り込み
+- `localStorage` を使ったデータ保存
+- React + TypeScript による SPA 実装
 
-- [ ] Run `vp install` after pulling remote changes and before getting started.
-- [ ] Run `vp check` and `vp test` to format, lint, type check and test changes.
-- [ ] Check if there are `vite.config.ts` tasks or `package.json` scripts necessary for validation, run via `vp run <script>`.
-- [ ] If setup, runtime, or package-manager behavior looks wrong, run `vp env doctor` and include its output when asking for help.
+## 仕様書と計画書
 
-<!--VITE PLUS END-->
+実装・変更前に、以下を確認すること。
+
+- 仕様書: `docs/specs/shopping-list.md`
+- 実装計画: `docs/plans/implementation-plan.md`
+
+仕様と実装が矛盾する場合は、自己判断で仕様を変えず、変更理由を明確にして仕様書の更新案を提示すること。
+
+## 技術構成
+
+- React
+- TypeScript
+- Vite+
+- Vitest
+- Oxlint / Oxfmt
+- `localStorage`
+
+## 主要コマンド
+
+変更後は、影響範囲に応じて以下を実行すること。
+
+```bash
+# 開発サーバー
+vp dev
+
+# テスト
+vp test
+
+# テスト監視
+vp test watch
+
+# フォーマット・Lint・型検査
+vp check
+
+# 自動修正を含む検査
+vp check --fix
+
+# 本番ビルド
+vp build
+```
+
+実装完了前には、必ず以下を実行すること。
+
+```bash
+vp check
+vp test
+vp build
+```
+
+## Vite+ 設定上の注意
+
+`vite.config.ts` では、Vite+ と React プラグインの型比較時に TypeScript の再帰深度エラーが発生する場合がある。
+
+そのため、以下の型キャストを使用している場合は、理由を確認せずに削除・変更しないこと。
+
+```ts
+plugins: lazyPlugins(() => react() as unknown as PluginOption[]);
+```
+
+この記述には、`TS2321` の回避策であることを示すコメントを残すこと。
+
+## ディレクトリ方針
+
+```text
+src/
+├── domain/              # UI に依存しない業務・計算ロジック
+├── features/
+│   └── shopping/        # 買い物機能の UI、Hook、型
+├── lib/                 # localStorage など外部依存の処理
+├── App.tsx
+└── main.tsx
+```
+
+### `src/domain`
+
+以下のような純粋関数を置く。
+
+- 小計計算
+- 購入予定額・購入済み額・総額の計算
+- 残額計算
+- 予算超過判定
+- 絞り込み
+- 入力値検証
+
+React コンポーネントや `localStorage` へ直接依存してはならない。
+
+### `src/features/shopping`
+
+画面・コンポーネント・画面用 Hook を置く。
+
+例:
+
+- 買い物項目入力フォーム
+- 買い物項目一覧
+- 絞り込みフォーム
+- 集計表示
+- 予算入力
+- 編集 UI
+
+### `src/lib`
+
+`localStorage` など、ブラウザ API へのアクセスを隔離する。
+
+React コンポーネント内に `localStorage.getItem` や `localStorage.setItem` を直接書かないこと。
+
+## 実装ルール
+
+### 型
+
+- `any` を使わない。
+- 金額は小数ではなく、整数の円として扱う。
+- 外部入力や `localStorage` から復元するデータは、信用せず検証する。
+- `Category`、`PurchaseStatus`、`ShoppingItem` などのドメイン型を一箇所で管理する。
+- 型アサーションは必要最小限にする。
+
+### 状態管理
+
+- 初版では React の `useState`、`useMemo`、`useCallback` を優先する。
+- 状態を必要以上にグローバル化しない。
+- 元の `items` を絞り込みやソートで破壊的に変更しない。
+- 表示用データは `useMemo` または純粋関数で導出する。
+
+### データ更新
+
+買い物項目の追加・編集・削除・購入状態変更では、以下を一貫して行うこと。
+
+1. React の状態を更新する
+2. 集計表示を更新する
+3. `localStorage` の保存データを更新する
+
+### 日時
+
+- `createdAt` は作成時のみ設定する。
+- `updatedAt` は編集・購入状態変更時に更新する。
+- 日時は ISO 8601 形式の文字列で保持する。
+
+## UI・アクセシビリティ
+
+- すべての入力欄に対応する `label` を付ける。
+- アイコンだけのボタンにはアクセシブルな名前を付ける。
+- バリデーションエラーは、該当入力欄の近くに表示する。
+- 削除前には確認操作を入れる。
+- 375px 程度の画面幅でも操作できる UI にする。
+- 購入済み項目と未購入項目は視覚的に区別する。
+
+## テスト方針
+
+### 優先順位
+
+1. `src/domain` の単体テスト
+2. `src/lib` の単体テスト
+3. 重要な画面操作の UI テスト
+
+### テスト対象
+
+少なくとも以下をテストすること。
+
+- 小計計算
+- 購入予定額・購入済み額・総額
+- 残額計算
+- 予算超過判定
+- 絞り込みの AND 条件
+- 商品名・単価・個数の入力検証
+- `localStorage` の正常復元
+- 不正な保存データからの安全な復元
+
+1 つのテストでは、原則として 1 つのルールを確認すること。
+
+## 変更時の手順
+
+1. 関連する仕様書を読む
+2. 既存実装とテストを確認する
+3. ドメインロジックが必要なら、先に純粋関数とテストを実装する
+4. UI を実装する
+5. `localStorage` との整合性を確認する
+6. `vp check`、`vp test`、`vp build` を実行する
+7. 失敗した場合は、原因を特定してから修正する
+
+## 完了条件
+
+機能追加・修正は、以下を満たした場合に完了とする。
+
+- 仕様書と矛盾していない
+- 必要なテストが追加または更新されている
+- `vp check` が成功する
+- `vp test` が成功する
+- `vp build` が成功する
+- 既存機能に明らかな影響がない
