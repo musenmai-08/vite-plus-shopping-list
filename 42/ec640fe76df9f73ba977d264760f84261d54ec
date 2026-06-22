@@ -1,0 +1,32 @@
+src/features/shopping/components/ShoppingItemForm.tsx
+  s_bd6dc7dec6f3d2::t_e43c97a884bd6f 1-2,7-184
+  s_bd6dc7dec6f3d2::t_17e365f952e862 3-6
+src/App.tsx
+  s_bd6dc7dec6f3d2::t_e43c97a884bd6f 2,9,21-22
+docs/plans/implementation-plan.md
+  s_bd6dc7dec6f3d2::t_e43c97a884bd6f 207-211
+src/features/shopping/components/shoppingItemFormModel.test.ts
+  s_bd6dc7dec6f3d2::t_e43c97a884bd6f 1-27
+src/App.css
+  s_bd6dc7dec6f3d2::t_e43c97a884bd6f 33,41-124,171-179,186-189,193-194,207-210
+src/index.css
+  s_bd6dc7dec6f3d2::t_e43c97a884bd6f 6,39
+src/features/shopping/components/shoppingItemFormModel.ts
+  s_bd6dc7dec6f3d2::t_e43c97a884bd6f 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.9",
+  "base_commit_sha": "42ec640fe76df9f73ba977d264760f84261d54ec",
+  "prompts": {},
+  "sessions": {
+    "s_bd6dc7dec6f3d2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019eee57-700b-7f03-b3e7-736f91404c69",
+        "model": "gpt-5.5"
+      },
+      "human_author": "tezuka.genki <tezuka.genki@gmail.com>"
+    }
+  }
+}
