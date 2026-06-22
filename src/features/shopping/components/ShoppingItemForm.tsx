@@ -89,7 +89,7 @@ export const ShoppingItemForm = ({
             aria-describedby={errors.name === undefined ? undefined : `${formId}-name-error`}
           />
           {errors.name === undefined ? null : (
-            <p className="field-error" id={`${formId}-name-error`}>
+            <p className="field-error" id={`${formId}-name-error`} role="alert">
               {errors.name}
             </p>
           )}
@@ -127,7 +127,7 @@ export const ShoppingItemForm = ({
             }
           />
           {errors.storeName === undefined ? null : (
-            <p className="field-error" id={`${formId}-store-name-error`}>
+            <p className="field-error" id={`${formId}-store-name-error`} role="alert">
               {errors.storeName}
             </p>
           )}
@@ -149,7 +149,7 @@ export const ShoppingItemForm = ({
             }
           />
           {errors.unitPrice === undefined ? null : (
-            <p className="field-error" id={`${formId}-unit-price-error`}>
+            <p className="field-error" id={`${formId}-unit-price-error`} role="alert">
               {errors.unitPrice}
             </p>
           )}
@@ -172,7 +172,7 @@ export const ShoppingItemForm = ({
             }
           />
           {errors.quantity === undefined ? null : (
-            <p className="field-error" id={`${formId}-quantity-error`}>
+            <p className="field-error" id={`${formId}-quantity-error`} role="alert">
               {errors.quantity}
             </p>
           )}

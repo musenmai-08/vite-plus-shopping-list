@@ -58,7 +58,7 @@ export const BudgetForm = ({ budget, onClearBudget, onSetBudget }: BudgetFormPro
             aria-describedby={error === null ? undefined : `${formId}-budget-error`}
           />
           {error === null ? null : (
-            <p className="field-error" id={`${formId}-budget-error`}>
+            <p className="field-error" id={`${formId}-budget-error`} role="alert">
               {error}
             </p>
           )}

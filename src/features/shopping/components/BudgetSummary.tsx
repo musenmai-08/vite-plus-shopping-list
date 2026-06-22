@@ -16,7 +16,7 @@ export const BudgetSummary = ({ budget, items }: BudgetSummaryProperties) => {
         <h2 id="budget-summary-title">予算・集計</h2>
       </div>
 
-      <dl className="summary-grid">
+      <dl className="summary-grid" aria-live="polite">
         <div className="summary-item">
           <dt>予算</dt>
           <dd>{summary.budgetLabel}</dd>

@@ -113,6 +113,11 @@
   font: inherit;
 }
 
+.form-field input[aria-invalid="true"],
+.form-field select[aria-invalid="true"] {
+  border-color: #b42323;
+}
+
 .form-field input:focus,
 .form-field select:focus {
   border-color: #3b766a;
@@ -245,6 +250,7 @@
 }
 
 .item-actions button {
+  flex: 0 1 auto;
   min-height: 38px;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -330,6 +336,18 @@
 }
 
 @media (max-width: 520px) {
+  .app-shell {
+    padding: 24px 12px;
+  }
+
+  .budget-summary,
+  .budget-form-section,
+  .filter-section,
+  .shopping-form-section,
+  .shopping-list-section {
+    padding: 16px;
+  }
+
   .summary-grid {
     grid-template-columns: 1fr;
   }
@@ -348,6 +366,14 @@
 
   .item-details {
     grid-template-columns: 1fr;
+  }
+
+  .item-actions {
+    flex-direction: column;
+  }
+
+  .item-actions button {
+    width: 100%;
   }
 }
 
