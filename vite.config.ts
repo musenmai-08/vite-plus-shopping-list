@@ -132,5 +132,6 @@ export default defineConfig({
   test: {
     include: ["src/**/*.test.ts"],
   },
+  // TypeScript recursion-depth workaround for Vite plugin types.
   plugins: lazyPlugins(() => react() as unknown as PluginOption[]),
 });

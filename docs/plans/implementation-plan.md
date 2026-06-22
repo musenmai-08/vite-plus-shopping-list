@@ -2,11 +2,11 @@
 
 ## 0. 初期状態の確認
 
-- [ ] `vp check` が成功する
-- [ ] `vp test` が成功する
-- [ ] `vp build` が成功する
-- [ ] `vp dev` で初期画面を表示できる
-- [ ] `vite.config.ts` の `lazyPlugins` 型回避策にコメントを残す
+- [x] `vp check` が成功する
+- [x] `vp test` が成功する
+- [x] `vp build` が成功する
+- [x] `vp dev` で初期画面を表示できる
+- [x] `vite.config.ts` の `lazyPlugins` 型回避策にコメントを残す
 
 ```ts
 // TypeScript recursion-depth workaround for Vite plugin types.
@@ -50,17 +50,17 @@ src/
 
 以下の型を定義する。
 
-- `Category`
-- `PurchaseStatus`
-- `ShoppingItem`
-- `AppData`
-- 絞り込み条件用の `FilterCondition`
+- [x] `Category`
+- [x] `PurchaseStatus`
+- [x] `ShoppingItem`
+- [x] `AppData`
+- [x] 絞り込み条件用の `FilterCondition`
 
 ### 完了条件
 
-- `ShoppingItem` が仕様書のデータモデルと一致する
-- 金額を `number` の整数円で扱う
-- `id`、`createdAt`、`updatedAt` を持つ
+- [x] `ShoppingItem` が仕様書のデータモデルと一致する
+- [x] 金額を `number` の整数円で扱う
+- [x] `id`、`createdAt`、`updatedAt` を持つ
 
 ---
 
