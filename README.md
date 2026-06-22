@@ -1,73 +1,164 @@
-# React + TypeScript + Vite
+# 買い物リスト
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+買い物項目と予算をブラウザ内で管理する React + TypeScript の SPA です。
 
-Currently, two official plugins are available:
+主な機能:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- 買い物項目の追加・編集・削除
+- 購入済み状態の切り替え
+- カテゴリ・購入先・購入状態による絞り込み
+- 予算設定、残額、予算超過表示
+- `localStorage` への保存と復元
 
-## React Compiler
+## 技術構成
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- TypeScript
+- Vite+
+- Vitest
+- Oxlint / Oxfmt
+- `localStorage`
 
-## Expanding the ESLint configuration
+## 前提条件
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+このプロジェクトは Vite+ を使います。通常の `vite` コマンドではなく、`vp` コマンドで開発・検査・ビルドを行います。
 
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
+`package.json` の `devEngines` では以下を指定しています。
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Node.js: `24.17.0`
+- npm: `11.17.0`
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+Vite+ が環境を管理するため、基本的には `vp install` を使ってセットアップしてください。
+
+## 初回セットアップ
+
+```bash
+git clone <repository-url>
+cd shopping-list
+vp install
+vp dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+開発サーバーが起動したら、表示された URL をブラウザで開きます。通常は以下です。
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+```text
+http://localhost:5173/
+```
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+## `vp` コマンドが見つからない場合
+
+まず `vp` が使えるか確認します。
+
+```bash
+vp --version
+```
+
+`command not found: vp` になる場合は、Vite+ CLI を使える状態にしてから再度 `vp install` を実行してください。
+
+このリポジトリでは `vite-plus` を devDependencies に含めています。すでに依存関係を入れた後であれば、ローカルの `vp` は以下でも確認できます。
+
+```bash
+./node_modules/.bin/vp --version
+```
+
+セットアップやランタイムの状態がおかしい場合は、診断結果を確認します。
+
+```bash
+vp env doctor
+```
+
+## よく使うコマンド
+
+```bash
+# 依存関係をインストール
+vp install
+
+# 開発サーバー
+vp dev
+
+# フォーマット、Lint、型チェック
+vp check
+
+# 自動修正を含む検査
+vp check --fix
+
+# テスト
+vp test
+
+# 本番ビルド
+vp build
+
+# ビルド結果のプレビュー
+vp preview
+```
+
+## 変更前に読むドキュメント
+
+- 仕様書: `docs/specs/shopping-list.md`
+- 実装計画: `docs/plans/implementation-plan.md`
+- エージェント向け作業指示: `AGENTS.md`
+
+仕様と実装が矛盾する場合は、先に仕様書と計画書を確認してください。
+
+## ディレクトリ構成
+
+```text
+src/
+├── domain/              # UI に依存しない計算・検証・絞り込みロジック
+├── features/
+│   └── shopping/        # 買い物機能の UI、Hook、型
+├── lib/                 # localStorage など外部依存の処理
+├── App.tsx
+└── main.tsx
+```
+
+## 開発時の確認
+
+変更後は最低限、以下を実行してください。
+
+```bash
+vp check
+vp test
+vp build
+```
+
+現在のテストは `src/**/*.test.ts` を対象にしています。
+
+## データ保存
+
+アプリのデータはブラウザの `localStorage` に保存します。
+
+保存対象:
+
+- 買い物項目一覧
+- 予算
+
+不正な保存データがある場合は、アプリがクラッシュしないように空の初期状態で起動します。
+
+## トラブルシュート
+
+### 依存関係やNode.jsの状態が怪しい
+
+```bash
+vp env doctor
+```
+
+### 依存関係を入れ直したい
+
+```bash
+vp install --force
+```
+
+### `vp check` でフォーマットだけ落ちる
+
+```bash
+vp check --fix
+```
+
+### 開発サーバーのポートが使われている
+
+別の Vite/Vite+ サーバーが起動していないか確認し、停止してから再度実行してください。
+
+```bash
+vp dev
 ```
