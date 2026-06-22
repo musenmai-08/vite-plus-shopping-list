@@ -1,0 +1,41 @@
+src/domain/shoppingItem.ts
+  s_bd6dc7dec6f3d2::t_3203c0297b9de4 1-34
+docs/plans/implementation-plan.md
+  s_bd6dc7dec6f3d2::t_24533e50843b62 5-9,53-57,61-63
+src/domain/calculations.ts
+  s_bd6dc7dec6f3d2::t_3203c0297b9de4 1
+src/domain/validation.ts
+  s_bd6dc7dec6f3d2::t_3203c0297b9de4 1
+src/lib/storage.ts
+  s_bd6dc7dec6f3d2::t_3203c0297b9de4 1
+src/domain/filters.ts
+  s_bd6dc7dec6f3d2::t_3203c0297b9de4 1
+src/features/shopping/hooks/.gitkeep
+  s_bd6dc7dec6f3d2::t_3ea30e1dc0e811 1
+src/domain/shoppingItem.test.ts
+  s_bd6dc7dec6f3d2::t_951eef0e6260e5 2-29
+  s_bd6dc7dec6f3d2::t_6de7b6a3caf462 1
+src/features/shopping/components/.gitkeep
+  s_bd6dc7dec6f3d2::t_3ea30e1dc0e811 1
+vite.config.ts
+  s_bd6dc7dec6f3d2::t_3203c0297b9de4 135
+src/features/shopping/types.ts
+  s_bd6dc7dec6f3d2::t_3ea30e1dc0e811 1-2
+  s_bd6dc7dec6f3d2::t_3203c0297b9de4 3-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.9",
+  "base_commit_sha": "ee8c1724cc5507c18a09761902a5ec4a338fc149",
+  "prompts": {},
+  "sessions": {
+    "s_bd6dc7dec6f3d2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019eee57-700b-7f03-b3e7-736f91404c69",
+        "model": "gpt-5.5"
+      },
+      "human_author": "tezuka.genki <tezuka.genki@gmail.com>"
+    }
+  }
+}
