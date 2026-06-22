@@ -1,0 +1,25 @@
+vite.config.ts
+  h_ae5b095b1dd8a4 1-120,122-135
+  s_65a9b04e45cd4c::t_d56753ac551974 136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.9",
+  "base_commit_sha": "23febf9972067c555df1fb6708af6632d4258b4b",
+  "prompts": {},
+  "humans": {
+    "h_ae5b095b1dd8a4": {
+      "author": "tezuka.genki <tezuka.genki@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_65a9b04e45cd4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019eee36-c511-7b82-bf00-4e5bc88ce831",
+        "model": "gpt-5.5"
+      },
+      "human_author": "tezuka.genki <tezuka.genki@gmail.com>"
+    }
+  }
+}
