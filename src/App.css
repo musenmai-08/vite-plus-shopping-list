@@ -38,6 +38,7 @@
   background: #ffffff;
 }
 
+.filter-section,
 .shopping-form-section,
 .shopping-list-section {
   border: 1px solid var(--border);
@@ -49,6 +50,16 @@
 
 .shopping-form-section {
   margin-bottom: 24px;
+}
+
+.filter-section {
+  margin-bottom: 24px;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .shopping-form {
@@ -287,6 +298,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .item-details {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -306,6 +321,10 @@
     grid-template-columns: 1fr;
   }
 
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
   .item-main {
     flex-direction: column;
   }
@@ -317,6 +336,7 @@
 
 @media (prefers-color-scheme: dark) {
   .budget-summary,
+  .filter-section,
   .shopping-form-section,
   .shopping-list-section {
     background: #151f1c;

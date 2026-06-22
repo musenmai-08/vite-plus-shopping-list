@@ -1,4 +1,6 @@
+import { filterShoppingItems } from "./domain/filters";
 import { BudgetSummary } from "./features/shopping/components/BudgetSummary";
+import { FilterControls } from "./features/shopping/components/FilterControls";
 import { ShoppingItemForm } from "./features/shopping/components/ShoppingItemForm";
 import { ShoppingItemList } from "./features/shopping/components/ShoppingItemList";
 import { useShoppingListState } from "./features/shopping/hooks/useShoppingListState";
@@ -7,15 +9,17 @@ import "./App.css";
 
 function App() {
   const {
-    state: { budget, editingItemId, items },
+    state: { budget, editingItemId, filterCondition, items },
     addItem,
     cancelEditing,
     deleteItem,
     editItem,
     startEditing,
+    setFilterCondition,
     toggleItemStatus,
   } = useShoppingListState();
   const editingItem = items.find((item) => item.id === editingItemId) ?? null;
+  const filteredItems = filterShoppingItems(items, filterCondition);
 
   const handleSubmitItem = (values: ShoppingItemFormValues) => {
     if (editingItem === null) {
@@ -42,6 +46,8 @@ function App() {
 
       <BudgetSummary items={items} budget={budget} />
 
+      <FilterControls condition={filterCondition} items={items} onChange={setFilterCondition} />
+
       <ShoppingItemForm
         editingItem={editingItem}
         onCancelEdit={cancelEditing}
@@ -49,7 +55,7 @@ function App() {
       />
 
       <ShoppingItemList
-        items={items}
+        items={filteredItems}
         onDelete={handleDeleteItem}
         onEdit={startEditing}
         onToggleStatus={toggleItemStatus}
