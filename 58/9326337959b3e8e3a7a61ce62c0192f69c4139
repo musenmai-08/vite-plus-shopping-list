@@ -1,0 +1,25 @@
+vite.config.ts
+  s_bd6dc7dec6f3d2::t_c29156f1c0f4fa 5
+src/App.css
+  s_bd6dc7dec6f3d2::t_c29156f1c0f4fa 2
+src/features/shopping/components/BudgetSummary.tsx
+  s_bd6dc7dec6f3d2::t_c29156f1c0f4fa 10
+README.md
+  s_bd6dc7dec6f3d2::t_c29156f1c0f4fa 5-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.10",
+  "base_commit_sha": "589326337959b3e8e3a7a61ce62c0192f69c4139",
+  "prompts": {},
+  "sessions": {
+    "s_bd6dc7dec6f3d2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019eee57-700b-7f03-b3e7-736f91404c69",
+        "model": "gpt-5.5"
+      },
+      "human_author": "tezuka.genki <tezuka.genki@gmail.com>"
+    }
+  }
+}
