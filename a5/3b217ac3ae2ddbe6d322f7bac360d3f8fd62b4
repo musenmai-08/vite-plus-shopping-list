@@ -1,0 +1,14 @@
+README.md
+  h_ae5b095b1dd8a4 165-166
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.10",
+  "base_commit_sha": "a53b217ac3ae2ddbe6d322f7bac360d3f8fd62b4",
+  "prompts": {},
+  "humans": {
+    "h_ae5b095b1dd8a4": {
+      "author": "tezuka.genki <tezuka.genki@gmail.com>"
+    }
+  }
+}
